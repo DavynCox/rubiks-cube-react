@@ -1,5 +1,6 @@
 import { Canvas } from "@react-three/fiber";
 import "./App.css";
+import { OrbitControls } from "@react-three/drei";
 
 const Piece = ({ position, size, color }) => {
   return (
@@ -20,6 +21,7 @@ function App() {
         <Piece position={[1, 2, 0]} color="hotpink" size={[1, 1, 1]} />
         <Piece position={[-1, 0, 0]} color="orange" size={[1, 1, 1]} />
         <Piece position={[1, 0, 0]} color="red" size={[1, 1, 1]} />
+        <OrbitControls />
       </group>
     </Canvas>
   );
