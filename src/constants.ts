@@ -1,10 +1,10 @@
 // right, left, top, bottom, front, back
 export const RUBIKS_COLORS: Record<string, string> = {
-  blue: "blue",
-  green: "green",
-  orange: "orange",
-  red: "red",
+  blue: "#0407ba",
+  green: "#018511",
+  orange: "#db6104",
+  red: "#9e0702",
   white: "white",
-  yellow: "yellow",
+  yellow: "#ba9c04",
   black: "black",
 };
