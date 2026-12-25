@@ -31,4 +31,16 @@ export const PIECE_COLORS: Record<number, string[]> = {
   18: ["blue", "black", "black", "red", "black", "black"],
 
   // Back
+  // Top row
+  19: ["black", "green", "orange", "black", "black", "yellow"],
+  20: ["black", "black", "orange", "black", "black", "yellow"],
+  21: ["blue", "black", "orange", "black", "black", "yellow"],
+  // Middle row
+  22: ["black", "green", "black", "black", "black", "yellow"],
+  23: ["black", "black", "black", "black", "black", "yellow"],
+  24: ["blue", "black", "black", "black", "blue", "yellow"],
+  // Bottom row
+  25: ["black", "green", "black", "red", "black", "yellow"],
+  26: ["black", "black", "black", "red", "black", "yellow"],
+  27: ["blue", "black", "black", "red", "black", "yellow"],
 };
