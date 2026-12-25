@@ -2,7 +2,7 @@ import { Piece } from "./components/Piece/Piece";
 
 export const Cube = () => {
   return (
-    <group>
+    <group position={[0, -2, 0]}>
       {/* Front */}
       <group position={[0, 0, 1.05]}>
         <group position={[0, 1.05, 0]}>
@@ -22,7 +22,7 @@ export const Cube = () => {
         </group>
       </group>
       {/* Middle */}
-      <group>
+      <group position={[0, 0, 0]}>
         <group position={[0, 1.05, 0]}>
           <Piece position={[-1.05, 2, 0]} pieceId={10} args={[1, 1, 1]} />
           <Piece position={[0, 2, 0]} pieceId={11} args={[1, 1, 1]} />
