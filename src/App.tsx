@@ -12,12 +12,13 @@ function App() {
         justifyContent: "center",
       }}
     >
-      <div style={{ height: "75vh", width: "100%" }}>
+      <div style={{ height: "80vh", width: "100%" }}>
         <Cube />
       </div>
       <div
         style={{
           width: "100%",
+          height: "20vh",
           display: "flex",
           justifyContent: "center",
           alignItems: "center",

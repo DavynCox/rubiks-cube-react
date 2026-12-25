@@ -1,15 +1,41 @@
+import { Control } from "./Control";
+
 export const ControlPanel = () => {
   return (
     <div
       style={{
         backgroundColor: "white",
-        width: "98%",
-        height: "85%",
+        width: "95%",
         borderRadius: "8px",
+        padding: "1rem",
       }}
     >
-      <div style={{ padding: "1rem" }}>
-        <h5>Control Panel</h5>
+      <h3>Control Panel</h3>
+      <div
+        style={{
+          marginTop: "1rem",
+          display: "flex",
+          justifyContent: "space-between",
+        }}
+      >
+        <Control
+          color="White"
+          onClick={(direction) => console.log(direction)}
+        />
+        <Control color="Blue" onClick={(direction) => console.log(direction)} />
+        <Control
+          color="Green"
+          onClick={(direction) => console.log(direction)}
+        />
+        <Control
+          color="Yellow"
+          onClick={(direction) => console.log(direction)}
+        />
+        <Control color="Red" onClick={(direction) => console.log(direction)} />
+        <Control
+          color="Orange"
+          onClick={(direction) => console.log(direction)}
+        />
       </div>
     </div>
   );
