@@ -1,10 +1,25 @@
+import { Canvas } from "@react-three/fiber";
 import "./App.css";
+
+const Piece = ({ position, size, color }) => {
+  return (
+    <mesh position={position}>
+      <boxGeometry args={size} />
+      <meshStandardMaterial color={color} />
+    </mesh>
+  );
+};
 
 function App() {
   return (
-    <>
-      <h5>Placeholder</h5>
-    </>
+    <Canvas>
+      <directionalLight position={[0, 0, 2]} intensity={0.5} />
+      <ambientLight intensity={0.6} />
+      <Piece position={[1, 0, 0]} color="red" size={[1, 1, 1]} />
+      <Piece position={[-1, 0, 0]} color="orange" size={[1, 1, 1]} />
+      <Piece position={[-1, 2, 0]} color="green" size={[1, 1, 1]} />
+      <Piece position={[1, 2, 0]} color="orange" size={[1, 1, 1]} />
+    </Canvas>
   );
 }
 
