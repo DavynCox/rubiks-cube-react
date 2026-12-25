@@ -2,7 +2,7 @@
 // Starting right, left, top, bottom, front, back
 // All rows are left to right
 export const PIECE_COLORS: Record<number, string[]> = {
-  // White side
+  // Front
   // Top row
   1: ["black", "green", "orange", "black", "white", "black"],
   2: ["black", "black", "orange", "black", "white", "black"],
@@ -15,4 +15,20 @@ export const PIECE_COLORS: Record<number, string[]> = {
   7: ["black", "green", "black", "red", "white", "black"],
   8: ["black", "black", "black", "red", "white", "black"],
   9: ["blue", "black", "black", "red", "white", "black"],
+
+  // Middle
+  // Top row
+  10: ["black", "green", "orange", "black", "black", "black"],
+  11: ["black", "black", "orange", "black", "black", "black"],
+  12: ["blue", "black", "orange", "black", "black", "black"],
+  // Middle row
+  13: ["black", "green", "black", "black", "black", "black"],
+  14: ["black", "black", "black", "black", "black", "black"],
+  15: ["blue", "black", "black", "black", "blue", "black"],
+  // Bottom row
+  16: ["black", "green", "black", "red", "black", "black"],
+  17: ["black", "black", "black", "red", "black", "black"],
+  18: ["blue", "black", "black", "red", "black", "black"],
+
+  // Back
 };

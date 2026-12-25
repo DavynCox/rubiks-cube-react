@@ -24,19 +24,19 @@ export const Cube = () => {
       {/* Middle */}
       <group>
         <group position={[0, 1.05, 0]}>
-          <Piece position={[-1.05, 2, 0]} pieceId={1} args={[1, 1, 1]} />
-          <Piece position={[0, 2, 0]} pieceId={1} args={[1, 1, 1]} />
-          <Piece position={[1.05, 2, 0]} pieceId={1} args={[1, 1, 1]} />
+          <Piece position={[-1.05, 2, 0]} pieceId={10} args={[1, 1, 1]} />
+          <Piece position={[0, 2, 0]} pieceId={11} args={[1, 1, 1]} />
+          <Piece position={[1.05, 2, 0]} pieceId={12} args={[1, 1, 1]} />
         </group>
         <group position={[0, 0, 0]}>
-          <Piece position={[-1.05, 2, 0]} pieceId={1} args={[1, 1, 1]} />
-          <Piece position={[0, 2, 0]} pieceId={1} args={[1, 1, 1]} />
-          <Piece position={[1.05, 2, 0]} pieceId={1} args={[1, 1, 1]} />
+          <Piece position={[-1.05, 2, 0]} pieceId={13} args={[1, 1, 1]} />
+          <Piece position={[0, 2, 0]} pieceId={14} args={[1, 1, 1]} />
+          <Piece position={[1.05, 2, 0]} pieceId={15} args={[1, 1, 1]} />
         </group>
         <group position={[0, -1.05, 0]}>
-          <Piece position={[-1.05, 2, 0]} pieceId={1} args={[1, 1, 1]} />
-          <Piece position={[0, 2, 0]} pieceId={1} args={[1, 1, 1]} />
-          <Piece position={[1.05, 2, 0]} pieceId={1} args={[1, 1, 1]} />
+          <Piece position={[-1.05, 2, 0]} pieceId={16} args={[1, 1, 1]} />
+          <Piece position={[0, 2, 0]} pieceId={17} args={[1, 1, 1]} />
+          <Piece position={[1.05, 2, 0]} pieceId={18} args={[1, 1, 1]} />
         </group>
       </group>
       {/* Back */}
