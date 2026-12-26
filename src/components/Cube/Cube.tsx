@@ -13,11 +13,11 @@ export const Cube = () => {
     JEASINGS.update();
   });
 
-  // useEffect hook is used for simple keyboard event on press of q
-  // try to rotate the back face (x-axis) of the cube.
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       e.stopPropagation();
+      // Ensure the refs exist before rotating
+      if (!ref.current || !rotationGroup?.current) return;
       // Forward rotation for back face
       if (e.key.toLowerCase() === "q") {
         rotate(ref.current, rotationGroup?.current, "x", -0.5, 1);

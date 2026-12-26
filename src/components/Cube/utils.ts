@@ -1,8 +1,13 @@
 import JEASINGS, { JEasing } from "jeasings";
 import * as THREE from "three";
+import type { CubeAxis } from "./types";
 
-// try changing the limits and axis to understand it better.
-function attachToRotationGroup(cubeGroup, rotationGroup, axis, limit) {
+function attachToRotationGroup(
+  cubeGroup: THREE.Group,
+  rotationGroup: THREE.Group,
+  axis: CubeAxis,
+  limit: number,
+) {
   cubeGroup.children
     .slice()
     .reverse()
@@ -14,10 +19,7 @@ function attachToRotationGroup(cubeGroup, rotationGroup, axis, limit) {
     });
 }
 
-// The resetCubeGroup function should just takes the boxes in rotation group and
-// returns them back to the main group.
-
-function resetCubeGroup(cubeGroup, rotationGroup) {
+function resetCubeGroup(cubeGroup: THREE.Group, rotationGroup: THREE.Group) {
   rotationGroup.children
     .slice()
     .reverse()
@@ -27,10 +29,11 @@ function resetCubeGroup(cubeGroup, rotationGroup) {
   rotationGroup.quaternion.set(0, 0, 0, 1);
 }
 
-// moveGroup just uses the animation library and rotates it by 90degress with a
-// multiplier giving speed of rotation.
-
-function moveGroup(rotationGroup, axis, multiplier) {
+function moveGroup(
+  rotationGroup: THREE.Group,
+  axis: CubeAxis,
+  multiplier: number,
+) {
   new JEasing(rotationGroup.rotation)
     .to(
       {
@@ -42,15 +45,12 @@ function moveGroup(rotationGroup, axis, multiplier) {
     .start();
 }
 
-// This is the main function for controls when no animation is on it resets the
-// rotation group, attaches new faces to the rotation group and calls
-// move function.
 export function rotate(
-  cubeGroup: THREE.Group | null,
-  rotationGroup,
-  axis,
-  limit,
-  multiplier,
+  cubeGroup: THREE.Group,
+  rotationGroup: THREE.Group,
+  axis: CubeAxis,
+  limit: number,
+  multiplier: number,
 ) {
   if (!JEASINGS.getLength()) {
     resetCubeGroup(cubeGroup, rotationGroup);
