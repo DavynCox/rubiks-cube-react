@@ -1,10 +1,5 @@
-// The attach to rotation group works by filtering all the boxes from the main
-// cubeGroup (cubeGroup holds the ref for the main rubiks group)
-// ccubGroup.children give us all the react objects with their properties
-// the limit and position values are used to get front or back positons, while
-// axis is x or y or z based on required face.
-
 import JEASINGS, { JEasing } from "jeasings";
+import * as THREE from "three";
 
 // try changing the limits and axis to understand it better.
 function attachToRotationGroup(cubeGroup, rotationGroup, axis, limit) {
