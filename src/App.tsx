@@ -1,6 +1,8 @@
+import { Canvas } from "@react-three/fiber";
 import "./App.css";
 import { ControlPanel } from "./components/ControlPanel/ControlPanel";
 import { Cube } from "./components/Cube/Cube";
+import { OrbitControls } from "@react-three/drei";
 
 function App() {
   return (
@@ -13,7 +15,12 @@ function App() {
       }}
     >
       <div style={{ height: "80vh", width: "100%" }}>
-        <Cube />
+        <Canvas>
+          <directionalLight position={[0, 0, 2]} intensity={0.5} />
+          <ambientLight intensity={0.6} />
+          <Cube />
+          <OrbitControls />
+        </Canvas>
       </div>
       <div
         style={{
