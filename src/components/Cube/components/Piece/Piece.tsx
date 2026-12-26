@@ -1,11 +1,11 @@
 import { PIECE_COLORS } from "./constants";
 import type { PieceProps } from "./types";
 
-export const Piece = ({ position, args, pieceId }: PieceProps) => {
+export const Piece = ({ position, pieceId }: PieceProps) => {
   const colors = PIECE_COLORS[pieceId];
   return (
     <mesh position={position}>
-      <boxGeometry args={args} />
+      <boxGeometry args={[1, 1, 1]} />
       <meshBasicMaterial attach="material-0" color={colors[0]} />
       <meshBasicMaterial attach="material-1" color={colors[1]} />
       <meshBasicMaterial attach="material-2" color={colors[2]} />
