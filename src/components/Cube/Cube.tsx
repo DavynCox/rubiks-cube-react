@@ -31,7 +31,6 @@ export const Cube = () => {
       if (e.key.toLowerCase() === "w") {
         rotateFace("x", -0.5, -1);
       }
-
       // Forward rotation for front face
       if (e.key.toLowerCase() === "e") {
         rotateFace("x", +0.5, 1);
@@ -76,48 +75,48 @@ export const Cube = () => {
 
   return (
     <>
-      <group position={[0, -2, 0]} ref={ref}>
+      <group ref={ref}>
         {/* Front Face */}
         {/* Top Row */}
-        <Piece position={[-1.05, 3.05, 1.05]} pieceId={1} />
-        <Piece position={[0, 3.05, 1.05]} pieceId={2} />
-        <Piece position={[1.05, 3.05, 1.05]} pieceId={3} />
+        <Piece position={[-1.05, 1.05, 1.05]} pieceId={1} />
+        <Piece position={[0, 1.05, 1.05]} pieceId={2} />
+        <Piece position={[1.05, 1.05, 1.05]} pieceId={3} />
         {/* Middle Row */}
-        <Piece position={[-1.05, 2, 1.05]} pieceId={4} />
-        <Piece position={[0, 2, 1.05]} pieceId={5} />
-        <Piece position={[1.05, 2, 1.05]} pieceId={6} />
+        <Piece position={[-1.05, 0, 1.05]} pieceId={4} />
+        <Piece position={[0, 0, 1.05]} pieceId={5} />
+        <Piece position={[1.05, 0, 1.05]} pieceId={6} />
         {/* Bottom Row */}
-        <Piece position={[-1.05, 0.95, 1.05]} pieceId={7} />
-        <Piece position={[0, 0.95, 1.05]} pieceId={8} />
-        <Piece position={[1.05, 0.95, 1.05]} pieceId={9} />
+        <Piece position={[-1.05, -1.05, 1.05]} pieceId={7} />
+        <Piece position={[0, -1.05, 1.05]} pieceId={8} />
+        <Piece position={[1.05, -1.05, 1.05]} pieceId={9} />
 
         {/* Middle Face */}
         {/* Top Row */}
-        <Piece position={[-1.05, 3.05, 0]} pieceId={10} />
-        <Piece position={[0, 3.05, 0]} pieceId={11} />
-        <Piece position={[1.05, 3.05, 0]} pieceId={12} />
+        <Piece position={[-1.05, 1.05, 0]} pieceId={10} />
+        <Piece position={[0, 1.05, 0]} pieceId={11} />
+        <Piece position={[1.05, 1.05, 0]} pieceId={12} />
         {/* Middle Row */}
-        <Piece position={[-1.05, 2, 0]} pieceId={13} />
-        <Piece position={[0, 2, 0]} pieceId={14} />
-        <Piece position={[1.05, 2, 0]} pieceId={15} />
+        <Piece position={[-1.05, 0, 0]} pieceId={13} />
+        <Piece position={[0, 0, 0]} pieceId={14} />
+        <Piece position={[1.05, 0, 0]} pieceId={15} />
         {/* Bottom Row */}
-        <Piece position={[-1.05, 0.95, 0]} pieceId={16} />
-        <Piece position={[0, 0.95, 0]} pieceId={17} />
-        <Piece position={[1.05, 0.95, 0]} pieceId={18} />
+        <Piece position={[-1.05, -1.05, 0]} pieceId={16} />
+        <Piece position={[0, -1.05, 0]} pieceId={17} />
+        <Piece position={[1.05, -1.05, 0]} pieceId={18} />
 
         {/* Back Face */}
         {/* Top Row */}
-        <Piece position={[-1.05, 3.05, -1.05]} pieceId={19} />
-        <Piece position={[0, 3.05, -1.05]} pieceId={20} />
-        <Piece position={[1.05, 3.05, -1.05]} pieceId={21} />
+        <Piece position={[-1.05, 1.05, -1.05]} pieceId={19} />
+        <Piece position={[0, 1.05, -1.05]} pieceId={20} />
+        <Piece position={[1.05, 1.05, -1.05]} pieceId={21} />
         {/* Middle Row */}
-        <Piece position={[-1.05, 2, -1.05]} pieceId={22} />
-        <Piece position={[0, 2, -1.05]} pieceId={23} />
-        <Piece position={[1.05, 2, -1.05]} pieceId={24} />
+        <Piece position={[-1.05, 0, -1.05]} pieceId={22} />
+        <Piece position={[0, 0, -1.05]} pieceId={23} />
+        <Piece position={[1.05, 0, -1.05]} pieceId={24} />
         {/* Bottom Row */}
-        <Piece position={[-1.05, 0.95, -1.05]} pieceId={25} />
-        <Piece position={[0, 0.95, -1.05]} pieceId={26} />
-        <Piece position={[1.05, 0.95, -1.05]} pieceId={27} />
+        <Piece position={[-1.05, -1.05, -1.05]} pieceId={25} />
+        <Piece position={[0, -1.05, -1.05]} pieceId={26} />
+        <Piece position={[1.05, -1.05, -1.05]} pieceId={27} />
       </group>
       <group ref={rotationGroup} />
     </>
