@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import JEASINGS from "jeasings";
 import * as THREE from "three";
 import { rotate } from "./utils";
+import type { CubeAxis } from "./types";
 
 export const Cube = () => {
   const ref = useRef<THREE.Group>(null);
@@ -13,56 +14,60 @@ export const Cube = () => {
     JEASINGS.update();
   });
 
+  function rotateFace(axis: CubeAxis, limit: number, multiplier: number) {
+    // Ensure the refs exist before rotating
+    if (!ref.current || !rotationGroup?.current) return;
+    rotate(ref.current, rotationGroup?.current, axis, limit, multiplier);
+  }
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       e.stopPropagation();
-      // Ensure the refs exist before rotating
-      if (!ref.current || !rotationGroup?.current) return;
       // Forward rotation for back face
       if (e.key.toLowerCase() === "q") {
-        rotate(ref.current, rotationGroup?.current, "x", -0.5, 1);
+        rotateFace("x", -0.5, 1);
       }
       // Reverse rotation for back face
       if (e.key.toLowerCase() === "w") {
-        rotate(ref.current, rotationGroup?.current, "x", -0.5, -1);
+        rotateFace("x", -0.5, -1);
       }
 
       // Forward rotation for front face
       if (e.key.toLowerCase() === "e") {
-        rotate(ref.current, rotationGroup?.current, "x", +0.5, 1);
+        rotateFace("x", +0.5, 1);
       }
       // Reverse rotation for front face
       if (e.key.toLowerCase() === "r") {
-        rotate(ref.current, rotationGroup?.current, "x", +0.5, -1);
+        rotateFace("x", +0.5, -1);
       }
       // Forward rotation for left face
       if (e.key.toLowerCase() === "a") {
-        rotate(ref.current, rotationGroup?.current, "y", -0.5, 1);
+        rotateFace("y", -0.5, 1);
       }
       // Reverse rotation for left face
       if (e.key.toLowerCase() === "s") {
-        rotate(ref.current, rotationGroup?.current, "y", -0.5, -1);
+        rotateFace("y", -0.5, -1);
       }
       // Forward rotation for right face
       if (e.key.toLowerCase() === "d") {
-        rotate(ref.current, rotationGroup?.current, "y", 0.5, 1);
+        rotateFace("y", 0.5, 1);
       }
       if (e.key.toLowerCase() === "f") {
-        rotate(ref.current, rotationGroup?.current, "y", 0.5, -1);
+        rotateFace("y", 0.5, -1);
       }
       // Forward rotation for top face
       if (e.key.toLowerCase() === "z") {
-        rotate(ref.current, rotationGroup?.current, "z", 0.5, 1);
+        rotateFace("z", 0.5, 1);
       }
       if (e.key.toLowerCase() === "x") {
-        rotate(ref.current, rotationGroup?.current, "z", 0.5, -1);
+        rotateFace("z", 0.5, -1);
       }
       // Forward rotation for bottom face
       if (e.key.toLowerCase() === "c") {
-        rotate(ref.current, rotationGroup?.current, "z", -0.5, 1);
+        rotateFace("z", -0.5, 1);
       }
       if (e.key.toLowerCase() === "v") {
-        rotate(ref.current, rotationGroup?.current, "z", -0.5, -1);
+        rotateFace("z", -0.5, -1);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
