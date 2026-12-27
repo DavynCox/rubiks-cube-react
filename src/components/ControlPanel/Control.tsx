@@ -1,4 +1,6 @@
-export const Control = ({ color, onClick }) => {
+import type { ControlProps } from "./types";
+
+export const Control = ({ color, onClick }: ControlProps) => {
   return (
     <div>
       <span>{color}</span>
