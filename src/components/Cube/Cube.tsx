@@ -4,9 +4,10 @@ import { useEffect, useRef } from "react";
 import JEASINGS from "jeasings";
 import * as THREE from "three";
 import { rotate } from "./utils";
-import type { CubeAxis } from "./types";
+import type { CubeProps } from "./types";
+import type { CubeAxis } from "../../types";
 
-export const Cube = () => {
+export const Cube = (props: CubeProps) => {
   const ref = useRef<THREE.Group>(null);
   const rotationGroup = useRef<THREE.Group>(null);
   // Using useFrame to update the scene on screen using JEASINGS achieves animation.
@@ -15,9 +16,9 @@ export const Cube = () => {
   });
 
   function rotateFace(axis: CubeAxis, limit: number, multiplier: number) {
-    // Ensure the refs exist before rotating
-    if (!ref.current || !rotationGroup?.current) return;
+    if (!ref.current || !rotationGroup?.current || JEASINGS.getLength()) return;
     rotate(ref.current, rotationGroup?.current, axis, limit, multiplier);
+    props.rotate(axis, limit, multiplier);
   }
 
   useEffect(() => {

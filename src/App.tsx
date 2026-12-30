@@ -1,37 +1,33 @@
 import { Canvas } from "@react-three/fiber";
 import "./App.css";
-import { ControlPanel } from "./components/ControlPanel/ControlPanel";
 import { Cube } from "./components/Cube/Cube";
 import { OrbitControls } from "@react-three/drei";
+import { HistoryPanel } from "./components/History/HistoryPanel";
+import { ArrayPanel } from "./components/Array/ArrayPanel";
+import type { CubeAxis } from "./types";
 
 function App() {
+  const onRotate = (axis: CubeAxis, limit: number, multiplier: number) => {
+    console.log(axis, limit, multiplier);
+  };
+
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      <div style={{ height: "80vh", width: "100%" }}>
-        <Canvas>
-          <directionalLight position={[0, 0, 2]} intensity={0.5} />
-          <ambientLight intensity={0.6} />
-          <Cube />
-          <OrbitControls />
-        </Canvas>
+    <div className="mainContainer">
+      <div className="historyAndCubeContainer">
+        <div className="historyContainer">
+          <HistoryPanel />
+        </div>
+        <div className="cubeContainer">
+          <Canvas>
+            <directionalLight position={[0, 0, 2]} intensity={0.5} />
+            <ambientLight intensity={0.6} />
+            <Cube rotate={onRotate} />
+            <OrbitControls />
+          </Canvas>
+        </div>
       </div>
-      <div
-        style={{
-          width: "100%",
-          height: "20vh",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-        }}
-      >
-        <ControlPanel />
+      <div className="arrayContainer">
+        <ArrayPanel />
       </div>
     </div>
   );

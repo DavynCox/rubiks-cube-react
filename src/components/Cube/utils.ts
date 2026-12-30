@@ -1,6 +1,6 @@
 import JEASINGS, { JEasing } from "jeasings";
 import * as THREE from "three";
-import type { CubeAxis } from "./types";
+import type { CubeAxis } from "../../types";
 
 function filterCubePieces(
   piece: THREE.Object3D,
@@ -60,10 +60,7 @@ export function rotate(
   limit: number,
   multiplier: number,
 ) {
-  // Ensures no current rotations happening
-  if (!JEASINGS.getLength()) {
-    resetCubeGroup(cubeGroup, rotationGroup);
-    attachToRotationGroup(cubeGroup, rotationGroup, axis, limit);
-    moveGroup(rotationGroup, axis, multiplier);
-  }
+  resetCubeGroup(cubeGroup, rotationGroup);
+  attachToRotationGroup(cubeGroup, rotationGroup, axis, limit);
+  moveGroup(rotationGroup, axis, multiplier);
 }
