@@ -8,3 +8,5 @@ export const RUBIKS_COLORS: Record<string, string> = {
   yellow: "#ba9c04",
   black: "black",
 };
+
+export const JEASING_DELAY = 250;

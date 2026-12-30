@@ -3,7 +3,7 @@ import { useFrame } from "@react-three/fiber";
 import { useEffect, useRef, useState } from "react";
 import JEASINGS from "jeasings";
 import * as THREE from "three";
-import { getRandomInt, rotate } from "./utils";
+import { awaitJEasing, getRandomInt, rotate } from "./utils";
 import type { CubeProps } from "./types";
 import type { CubeAxis } from "../../types";
 
@@ -23,10 +23,21 @@ export const Cube = (props: CubeProps) => {
     props.rotate(axis, limit, multiplier);
   }
 
-  function scrambleCube() {
+  // Exremely basic scrambling function, does between 5 and 15 moves
+  // Does not currently ensure each subsequent move is not a copy of a prior move
+  async function scrambleCube() {
     setIsScrambling(true);
     const moves = getRandomInt(5, 15);
-    console.log("scrambling", moves);
+    for (let i = 0; i < moves; i++) {
+      const r1 = getRandomInt(0, 1);
+      const r2 = getRandomInt(0, 1);
+      const r3 = getRandomInt(0, 2);
+      const limit = r1 ? +0.5 : -0.5;
+      const multiplier = r2 ? 1 : -1;
+      const axis = r3 === 2 ? "x" : r3 === 1 ? "y" : "z";
+      await awaitJEasing();
+      rotateFace(axis, limit, multiplier);
+    }
     setIsScrambling(false);
   }
 

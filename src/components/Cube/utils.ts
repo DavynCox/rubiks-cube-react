@@ -1,6 +1,7 @@
 import JEASINGS, { JEasing } from "jeasings";
 import * as THREE from "three";
 import type { CubeAxis } from "../../types";
+import { JEASING_DELAY } from "../../constants";
 
 function filterCubePieces(
   piece: THREE.Object3D,
@@ -47,7 +48,7 @@ function moveGroup(
       {
         [axis]: rotationGroup.rotation[axis] + (Math.PI / 2) * multiplier,
       },
-      250,
+      JEASING_DELAY,
     )
     .easing(JEASINGS.Cubic.InOut)
     .start();
@@ -77,3 +78,9 @@ export function getRandomInt(min: number, max: number) {
   max = Math.floor(max);
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
+
+/**
+ * Awaits JEasing delay + 100ms
+ */
+export const awaitJEasing = () =>
+  new Promise((resolve) => setTimeout(resolve, JEASING_DELAY + 100));
