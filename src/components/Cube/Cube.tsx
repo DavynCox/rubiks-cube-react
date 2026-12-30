@@ -1,9 +1,9 @@
 import { Piece } from "./components/Piece/Piece";
 import { useFrame } from "@react-three/fiber";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import JEASINGS from "jeasings";
 import * as THREE from "three";
-import { rotate } from "./utils";
+import { getRandomInt, rotate } from "./utils";
 import type { CubeProps } from "./types";
 import type { CubeAxis } from "../../types";
 
@@ -15,15 +15,25 @@ export const Cube = (props: CubeProps) => {
     JEASINGS.update();
   });
 
+  const [isScrambling, setIsScrambling] = useState(false);
+
   function rotateFace(axis: CubeAxis, limit: number, multiplier: number) {
     if (!ref.current || !rotationGroup?.current || JEASINGS.getLength()) return;
     rotate(ref.current, rotationGroup?.current, axis, limit, multiplier);
     props.rotate(axis, limit, multiplier);
   }
 
+  function scrambleCube() {
+    setIsScrambling(true);
+    const moves = getRandomInt(5, 15);
+    console.log("scrambling", moves);
+    setIsScrambling(false);
+  }
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       e.stopPropagation();
+      if (isScrambling) return;
       // Forward rotation for back face
       if (e.key.toLowerCase() === "q") {
         rotateFace("x", -0.5, 1);
@@ -68,6 +78,10 @@ export const Cube = (props: CubeProps) => {
       }
       if (e.key.toLowerCase() === "v") {
         rotateFace("z", -0.5, -1);
+      }
+      if (e.metaKey && e.key.toLowerCase() === "k") {
+        e.preventDefault(); // Prevents default browser behavior (e.g., focusing the search bar)
+        scrambleCube();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
