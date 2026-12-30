@@ -7,6 +7,27 @@ body {
   background-color: #242424;
 }
 
-button {
-  padding: 0.25rem;
+.mainContainer {
+  height: 100vh;
+  width: 100vw;
+}
+
+.cubeContainer {
+  height: 100%;
+  width: 75vw;
+}
+
+.historyContainer {
+  width: 25vw;
+  height: 100%;
+}
+
+.historyAndCubeContainer {
+  display: flex;
+  height: 85vh;
+}
+
+.arrayContainer {
+  width: 100vw;
+  height: 15vw;
 }
