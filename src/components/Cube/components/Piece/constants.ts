@@ -1,4 +1,12 @@
-import { RUBIKS_COLORS } from "../../../../constants";
+import {
+  BLUE_CENTER,
+  GREEN_CENTER,
+  ORANGE_CENTER,
+  RED_CENTER,
+  RUBIKS_COLORS,
+  WHITE_CENTER,
+  YELLOW_CENTER,
+} from "../../../../constants";
 
 const { blue, green, orange, red, white, yellow, black } = RUBIKS_COLORS;
 
@@ -13,7 +21,7 @@ export const PIECE_COLORS: Record<number, string[]> = {
   3: [blue, black, orange, black, white, black],
   // Middle row
   4: [black, green, black, black, white, black],
-  5: [black, black, black, black, white, black],
+  [WHITE_CENTER]: [black, black, black, black, white, black],
   6: [blue, black, black, black, white, black],
   // Bottom row
   7: [black, green, black, red, white, black],
@@ -23,15 +31,15 @@ export const PIECE_COLORS: Record<number, string[]> = {
   // Middle
   // Top row
   10: [black, green, orange, black, black, black],
-  11: [black, black, orange, black, black, black],
+  [ORANGE_CENTER]: [black, black, orange, black, black, black],
   12: [blue, black, orange, black, black, black],
   // Middle row
-  13: [black, green, black, black, black, black],
+  [GREEN_CENTER]: [black, green, black, black, black, black],
   14: [black, black, black, black, black, black],
-  15: [blue, black, black, black, black, black],
+  [BLUE_CENTER]: [blue, black, black, black, black, black],
   // Bottom row
   16: [black, green, black, red, black, black],
-  17: [black, black, black, red, black, black],
+  [RED_CENTER]: [black, black, black, red, black, black],
   18: [blue, black, black, red, black, black],
 
   // Back
@@ -41,7 +49,7 @@ export const PIECE_COLORS: Record<number, string[]> = {
   21: [blue, black, orange, black, black, yellow],
   // Middle row
   22: [black, green, black, black, black, yellow],
-  23: [black, black, black, black, black, yellow],
+  [YELLOW_CENTER]: [black, black, black, black, black, yellow],
   24: [blue, black, black, black, black, yellow],
   // Bottom row
   25: [black, green, black, red, black, yellow],

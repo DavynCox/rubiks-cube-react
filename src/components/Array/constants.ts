@@ -1,0 +1,18 @@
+import {
+  BLUE_CENTER,
+  GREEN_CENTER,
+  ORANGE_CENTER,
+  RED_CENTER,
+  RUBIKS_COLORS,
+  WHITE_CENTER,
+  YELLOW_CENTER,
+} from "../../constants";
+
+export const ARRAY_NUMBER_COLOR: Record<number, string> = {
+  [BLUE_CENTER]: RUBIKS_COLORS.blue,
+  [GREEN_CENTER]: RUBIKS_COLORS.green,
+  [ORANGE_CENTER]: RUBIKS_COLORS.orange,
+  [RED_CENTER]: RUBIKS_COLORS.red,
+  [WHITE_CENTER]: RUBIKS_COLORS.white,
+  [YELLOW_CENTER]: RUBIKS_COLORS.yellow,
+};

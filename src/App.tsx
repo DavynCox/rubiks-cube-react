@@ -5,8 +5,11 @@ import { OrbitControls } from "@react-three/drei";
 import { HistoryPanel } from "./components/History/HistoryPanel";
 import { ArrayPanel } from "./components/Array/ArrayPanel";
 import type { CubeAxis } from "./types";
+import { buildInitialArray } from "./utils";
 
 function App() {
+  const pieceArray = buildInitialArray();
+
   const onRotate = (axis: CubeAxis, limit: number, multiplier: number) => {
     console.log(axis, limit, multiplier);
   };
@@ -27,7 +30,7 @@ function App() {
         </div>
       </div>
       <div className="arrayContainer">
-        <ArrayPanel />
+        <ArrayPanel array={pieceArray} />
       </div>
     </div>
   );
