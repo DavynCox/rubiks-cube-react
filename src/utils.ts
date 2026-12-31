@@ -108,14 +108,14 @@ function mutateArrayRedCW(array: number[]) {
 
 function mutateArrayRedCCW(array: number[]) {
   const tempArray = [...array];
-  array[24] = tempArray[6];
-  array[15] = tempArray[7];
   array[6] = tempArray[8];
-  array[25] = tempArray[15];
   array[7] = tempArray[17];
-  array[26] = tempArray[24];
-  array[17] = tempArray[25];
   array[8] = tempArray[26];
+  array[15] = tempArray[7];
+  array[17] = tempArray[25];
+  array[24] = tempArray[6];
+  array[25] = tempArray[15];
+  array[26] = tempArray[24];
   return array;
 }
 
@@ -134,14 +134,14 @@ function mutateArrayWhiteCW(array: number[]) {
 
 function mutateArrayWhiteCCW(array: number[]) {
   const tempArray = [...array];
-  array[6] = tempArray[0];
-  array[3] = tempArray[1];
   array[0] = tempArray[2];
-  array[7] = tempArray[3];
   array[1] = tempArray[5];
-  array[8] = tempArray[6];
-  array[5] = tempArray[7];
   array[2] = tempArray[8];
+  array[3] = tempArray[1];
+  array[5] = tempArray[7];
+  array[6] = tempArray[0];
+  array[7] = tempArray[3];
+  array[8] = tempArray[6];
   return array;
 }
 
@@ -160,14 +160,14 @@ function mutateArrayYellowCW(array: number[]) {
 
 function mutateArrayYellowCCW(array: number[]) {
   const tempArray = [...array];
-  array[20] = tempArray[18];
-  array[23] = tempArray[19];
-  array[26] = tempArray[20];
-  array[19] = tempArray[21];
-  array[25] = tempArray[23];
   array[18] = tempArray[24];
+  array[19] = tempArray[21];
+  array[20] = tempArray[18];
   array[21] = tempArray[25];
+  array[23] = tempArray[19];
   array[24] = tempArray[26];
+  array[25] = tempArray[23];
+  array[26] = tempArray[20];
   return array;
 }
 
