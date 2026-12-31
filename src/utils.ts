@@ -15,10 +15,23 @@ export const getMoveName = (
   return MOVE_KEY_TO_NAME[moveKey];
 };
 
+function mutateArrayGreenCW(array: number[]) {
+  const tempArray = [...array];
+  array[0] = tempArray[18];
+  array[3] = tempArray[9];
+  array[6] = tempArray[0];
+  array[9] = tempArray[21];
+  array[15] = tempArray[3];
+  array[18] = tempArray[24];
+  array[21] = tempArray[15];
+  array[24] = tempArray[6];
+  return array;
+}
+
 export function mutateArray(moveName: string, array: number[]) {
   switch (moveName) {
     case "greenCW":
-      return array;
+      return mutateArrayGreenCW(array);
     case "greenCCW":
       return array;
     case "blueCW":
