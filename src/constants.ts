@@ -17,3 +17,21 @@ export const GREEN_CENTER = 13;
 export const ORANGE_CENTER = 11;
 export const WHITE_CENTER = 5;
 export const BLUE_CENTER = 15;
+
+export const MOVE_KEY_TO_NAME: Record<string, string> = {
+  // X
+  ["x,-0.5,1"]: "greenCW",
+  ["x,-0.5,-1"]: "greenCCW",
+  ["x,0.5,1"]: "blueCCW",
+  ["x,0.5,-1"]: "blueCW",
+  // Y
+  ["y,-0.5,1"]: "redCW",
+  ["y,-0.5,-1"]: "redCCW",
+  ["y,0.5,1"]: "orangeCCW",
+  ["y,0.5,-1"]: "orangeCW",
+  // Z
+  ["z,-0.5,1"]: "yellowCW",
+  ["z,-0.5,-1"]: "yellowCCW",
+  ["z,0.5,1"]: "whiteCCW",
+  ["z,0.5,-1"]: "whiteCW",
+};
