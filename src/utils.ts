@@ -98,11 +98,11 @@ function mutateArrayRedCW(array: number[]) {
   array[6] = tempArray[24];
   array[7] = tempArray[15];
   array[8] = tempArray[6];
-  array[17] = tempArray[7];
-  array[26] = tempArray[8];
-  array[25] = tempArray[17];
-  array[24] = tempArray[26];
   array[15] = tempArray[25];
+  array[17] = tempArray[7];
+  array[24] = tempArray[26];
+  array[25] = tempArray[17];
+  array[26] = tempArray[8];
   return array;
 }
 
