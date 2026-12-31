@@ -13,7 +13,7 @@ function App() {
 
   const onRotate = (axis: CubeAxis, limit: number, multiplier: number) => {
     const moveName = getMoveName(axis, limit, multiplier);
-    const mutatedPieceAray = mutateArray(moveName, pieceArray);
+    const mutatedPieceAray = mutateArray(moveName, [...pieceArray]);
     setPieceArray(mutatedPieceAray);
     console.log(mutatedPieceAray);
   };
