@@ -32,7 +32,7 @@ export const Cube = (props: CubeProps) => {
       const r1 = getRandomInt(0, 1);
       const r2 = getRandomInt(0, 1);
       const r3 = getRandomInt(0, 2);
-      const limit = r1 ? +0.5 : -0.5;
+      const limit = r1 ? 0.5 : -0.5;
       const multiplier = r2 ? 1 : -1;
       const axis = r3 === 2 ? "x" : r3 === 1 ? "y" : "z";
       await awaitJEasing();
@@ -55,11 +55,11 @@ export const Cube = (props: CubeProps) => {
       }
       // Forward rotation for front face
       if (e.key.toLowerCase() === "e") {
-        rotateFace("x", +0.5, 1);
+        rotateFace("x", 0.5, 1);
       }
       // Reverse rotation for front face
       if (e.key.toLowerCase() === "r") {
-        rotateFace("x", +0.5, -1);
+        rotateFace("x", 0.5, -1);
       }
       // Forward rotation for left face
       if (e.key.toLowerCase() === "a") {
