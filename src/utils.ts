@@ -41,5 +41,7 @@ export function mutateArray(moveName: string, array: number[]) {
       return array;
     case "whiteCCW":
       return array;
+    default:
+      return array;
   }
 }
