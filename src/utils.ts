@@ -124,11 +124,11 @@ function mutateArrayWhiteCW(array: number[]) {
   array[0] = tempArray[6];
   array[1] = tempArray[3];
   array[2] = tempArray[0];
-  array[5] = tempArray[1];
-  array[8] = tempArray[2];
-  array[7] = tempArray[5];
-  array[6] = tempArray[8];
   array[3] = tempArray[7];
+  array[5] = tempArray[1];
+  array[6] = tempArray[8];
+  array[7] = tempArray[5];
+  array[8] = tempArray[2];
   return array;
 }
 
