@@ -43,7 +43,7 @@ function mutateArrayGreenCCW(array: number[]) {
 
 function mutateArrayBlueCW(array: number[]) {
   const tempArray = [...array];
-  array[0] = tempArray[8];
+  array[2] = tempArray[8];
   array[5] = tempArray[17];
   array[8] = tempArray[26];
   array[11] = tempArray[5];
