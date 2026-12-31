@@ -147,14 +147,14 @@ function mutateArrayWhiteCCW(array: number[]) {
 
 function mutateArrayYellowCW(array: number[]) {
   const tempArray = [...array];
-  array[20] = tempArray[26];
-  array[19] = tempArray[23];
   array[18] = tempArray[20];
+  array[19] = tempArray[23];
+  array[20] = tempArray[26];
   array[21] = tempArray[19];
+  array[23] = tempArray[25];
   array[24] = tempArray[18];
   array[25] = tempArray[21];
   array[26] = tempArray[24];
-  array[23] = tempArray[25];
   return array;
 }
 
