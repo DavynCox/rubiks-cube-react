@@ -93,6 +93,19 @@ function mutateArrayOrangeCCW(array: number[]) {
   return array;
 }
 
+function mutateArrayRedCW(array: number[]) {
+  const tempArray = [...array];
+  array[6] = tempArray[24];
+  array[7] = tempArray[15];
+  array[8] = tempArray[6];
+  array[17] = tempArray[7];
+  array[26] = tempArray[8];
+  array[25] = tempArray[17];
+  array[24] = tempArray[26];
+  array[15] = tempArray[25];
+  return array;
+}
+
 export function mutateArray(moveName: string, array: number[]) {
   switch (moveName) {
     case "greenCW":
@@ -104,7 +117,7 @@ export function mutateArray(moveName: string, array: number[]) {
     case "blueCCW":
       return mutateArrayBlueCCW(array);
     case "redCW":
-      return array;
+      return mutateArrayRedCW(array);
     case "redCCW":
       return array;
     case "orangeCW":
